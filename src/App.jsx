@@ -299,7 +299,7 @@ export default function App() {
   // ==========================================
   const [nodes, setNodes] = useState(INITIAL_NODES);
   const [links, setLinks] = useState(INITIAL_LINKS);
-  const [selectedNodeId, setSelectedNodeId] = useState("dish-three-cup");
+  const [selectedNodeId, setSelectedNodeId] = useState(null);
   const [maxCalories, setMaxCalories] = useState(700); // Health 篩選
   const [onlyTrending, setOnlyTrending] = useState(false); // Fashion 篩選
   const [showAddNodeModal, setShowAddNodeModal] = useState(false);
@@ -445,7 +445,7 @@ export default function App() {
       spices: [spice],
       ingredients: ["小磨坊 椰奶", ...selectedIngredients],
       pairingLogic:
-        logic || "透過數位魔坊 AI 協作與社群靈感激盪出的專屬風味組合！",
+        logic || "透過數位磨坊 AI 協作與社群靈感激盪出的專屬風味組合！",
       steps: steps
         ? steps.split("\n").filter(Boolean)
         : [
@@ -541,7 +541,7 @@ export default function App() {
   // AI 吉祥物即時動態回饋語氣
   const mascotDynamicFeedback = useMemo(() => {
     if (selectedIngredients.length === 0) {
-      return "嗨！我是魔坊小精靈～快告訴我你冰箱裡現在有哪 1～3 種食材，我們一起用小磨坊椰奶變魔術吧！";
+      return "嗨！我是磨坊小精靈～快告訴我你冰箱裡現在有哪 1～3 種食材，我們一起用小磨坊椰奶變磨術吧！";
     }
     if (creativityLevel >= 80 && selectedSpice.includes("五香粉")) {
       return `哇！用「${selectedIngredients.join("＋")}」搭配椰奶與五香粉，這是台洋混血的最高境界！絕對能成為黑客松黑馬！`;
@@ -635,43 +635,43 @@ export default function App() {
   const totalLiveVotes = livePollOptions.reduce((sum, o) => sum + o.votes, 0);
 
   return (
-    <div className="min-h-screen bg-[#14161B] text-[#F4F1EA] font-sans selection:bg-[#D69E2E] selection:text-[#14161B]">
-      {/* ==========================================
+    <div className="min-h-screen bg-[#F1EDE3] text-[#3F4635] font-sans selection:bg-[#5F7041] selection:text-[#FBF8F1]">
+    {/* ==========================================
           頂部品牌導覽列 (Brand Header)
          ========================================== */}
-      <header className="sticky top-0 z-30 bg-[#181B22]/95 backdrop-blur-md border-b border-[#2C313D] px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-30 bg-[#DEDCCD]/95 backdrop-blur-md border-b border-[#C5C7B5] px-4 sm:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           {/* Brand Identity */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D69E2E] to-[#B7791F] flex items-center justify-center shadow-lg shadow-[#D69E2E]/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7D8D58] to-[#5F7041] flex items-center justify-center shadow-lg shadow-[#D69E2E]/20">
               <Sparkles className="w-5 h-5 text-[#14161B]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#F8F5F0]">
-                  數位魔坊{" "}
-                  <span className="text-[#D69E2E] font-semibold">
+                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#5F7041]">
+                  數位磨坊{" "}
+                  <span className="text-[#5F7041] font-semibold">
                     Digital Tomax
                   </span>
                 </h1>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#D69E2E]/15 text-[#ECC94B] border border-[#D69E2E]/30">
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#D69E2E]/15 text-[#5F7041] border border-[#D69E2E]/30">
                   核心主題：小磨坊椰奶
                 </span>
               </div>
-              <p className="text-xs text-[#9CA3AF]">
+              <p className="text-xs text-[#716F63]">
                 2F2H 原則 × 遊戲化八角框架料理共創生態系
               </p>
             </div>
           </div>
 
           {/* 3 大核心模組切換器 */}
-          <nav className="flex items-center bg-[#101216] p-1 rounded-xl border border-[#2A2F3B] overflow-x-auto">
+          <nav className="flex items-center bg-[#E9E4D8] p-1 rounded-xl border border-[#2A2F3B] overflow-x-auto">
             <button
               onClick={() => setActiveTab("graph")}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                 activeTab === "graph"
-                  ? "bg-[#D69E2E] text-[#14161B] shadow-md font-bold"
-                  : "text-[#A0AEC0] hover:text-white hover:bg-[#1E222B]"
+                  ? "bg-[#5F7041] text-[#FBF8F1] shadow-md font-bold"
+                  : "text-[#716F63] hover:text-[#3F4635] hover:bg-[#E9E4D8]"
               }`}
             >
               <Compass className="w-4 h-4" />
@@ -682,8 +682,8 @@ export default function App() {
               onClick={() => setActiveTab("mascot")}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                 activeTab === "mascot"
-                  ? "bg-[#D69E2E] text-[#14161B] shadow-md font-bold"
-                  : "text-[#A0AEC0] hover:text-white hover:bg-[#1E222B]"
+                  ? "bg-[#5F7041] text-[#FBF8F1] shadow-md font-bold"
+                  : "text-[#716F63] hover:text-[#3F4635] hover:bg-[#E9E4D8]"
               }`}
             >
               <ChefHat className="w-4 h-4" />
@@ -694,8 +694,8 @@ export default function App() {
               onClick={() => setActiveTab("hackathon")}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                 activeTab === "hackathon"
-                  ? "bg-[#D69E2E] text-[#14161B] shadow-md font-bold"
-                  : "text-[#A0AEC0] hover:text-white hover:bg-[#1E222B]"
+                  ? "bg-[#5F7041] text-[#FBF8F1] shadow-md font-bold"
+                  : "text-[#716F63] hover:text-[#3F4635] hover:bg-[#E9E4D8]"
               }`}
             >
               <Flame className="w-4 h-4" />
@@ -715,19 +715,19 @@ export default function App() {
         {activeTab === "graph" && (
           <div className="space-y-5">
             {/* 2F2H 頂部互動控制列 */}
-            <div className="bg-[#1B1F27] border border-[#2D3340] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#ECC94B]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#5F7041]">
                   <Sliders className="w-4 h-4" />
                   <span>2F2H 探索濾鏡：</span>
                 </div>
 
                 {/* Health: 卡路里動態篩選 */}
-                <div className="flex items-center gap-3 bg-[#14171D] px-3.5 py-2 rounded-xl border border-[#2A303C]">
-                  <Heart className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span className="text-xs text-[#CBD5E0] whitespace-nowrap">
+                <div className="flex items-center gap-3 bg-[#E9E4D8] px-3.5 py-2 rounded-xl border border-[#D6D0BF]">
+                  <Heart className="w-4 h-4 text-[#5F7041] shrink-0" />
+                  <span className="text-xs text-[#716F63] whitespace-nowrap">
                     Health 熱量上限：
-                    <strong className="text-emerald-400">
+                    <strong className="text-[#5F7041]">
                       {maxCalories} kcal
                     </strong>
                   </span>
@@ -738,7 +738,7 @@ export default function App() {
                     step="25"
                     value={maxCalories}
                     onChange={(e) => setMaxCalories(Number(e.target.value))}
-                    className="w-24 sm:w-32 accent-emerald-400 cursor-pointer"
+                    className="w-24 sm:w-32 accent-[#7D8D58] cursor-pointer"
                   />
                 </div>
 
@@ -747,12 +747,12 @@ export default function App() {
                   onClick={() => setOnlyTrending(!onlyTrending)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${
                     onlyTrending
-                      ? "bg-[#E05A47]/20 border-[#E05A47] text-[#FF8A7A]"
-                      : "bg-[#14171D] border-[#2A303C] text-[#A0AEC0] hover:text-white"
+                      ? "bg-[#E05A47]/20 border-[#E05A47] text-[#B96752]"
+                      : "bg-[#E9E4D8] border-[#D6D0BF] text-[#3F4635] hover:text-white"
                   }`}
                 >
                   <Flame
-                    className={`w-4 h-4 ${onlyTrending ? "text-[#FF8A7A]" : "text-[#A0AEC0]"}`}
+                    className={`w-4 h-4 ${onlyTrending ? "text-[#B96752]" : "text-[#3F4635]"}`}
                   />
                   <span>Fashion 僅顯示社群熱門跨界菜餚</span>
                 </button>
@@ -771,17 +771,17 @@ export default function App() {
             {/* 圖譜主舞台 + 右側食譜詳情抽屜 */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* 左側 7 欄：互動式知識圖譜 SVG */}
-              <div className="lg:col-span-7 bg-[#181B22] border border-[#2D3340] rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
+              <div className="lg:col-span-7 bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
                 <div className="flex items-center justify-between mb-2 z-10">
                   <div>
                     <span className="text-xs uppercase tracking-wider text-[#D69E2E] font-semibold">
                       Interactive Flavor Knowledge Graph
                     </span>
-                    <h2 className="text-base sm:text-lg font-bold text-white">
+                    <h2 className="text-base sm:text-lg font-bold text-[#3F4635]">
                       點擊任一節點，展開「小磨坊椰奶」的風味宇宙
                     </h2>
                   </div>
-                  <div className="hidden sm:flex items-center gap-3 text-xs text-[#9CA3AF]">
+                  <div className="hidden sm:flex items-center gap-3 text-xs text-[#716F63]">
                     <span className="flex items-center gap-1">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#F8F5F0] border border-[#D69E2E] inline-block"></span>
                       核心產品
@@ -798,7 +798,7 @@ export default function App() {
                 </div>
 
                 {/* SVG 關聯圖畫布 */}
-                <div className="w-full aspect-[4/3] bg-[#121419] rounded-xl border border-[#252A34] relative">
+                <div className="w-full aspect-[4/3] bg-[#FBF8F1] rounded-xl border border-[#D6D0BF] relative">
                   <svg
                     viewBox="0 0 800 560"
                     className="w-full h-full select-none"
@@ -824,7 +824,7 @@ export default function App() {
                       cy="280"
                       r="140"
                       fill="none"
-                      stroke="#232834"
+                      stroke="#DDD7C8"
                       strokeDasharray="4 4"
                     />
                     <circle
@@ -832,7 +832,7 @@ export default function App() {
                       cy="280"
                       r="235"
                       fill="none"
-                      stroke="#1E222D"
+                      stroke="#DDD7C8"
                       strokeDasharray="6 6"
                     />
                     <circle cx="400" cy="280" r="110" fill="url(#coreGlow)" />
@@ -850,6 +850,8 @@ export default function App() {
                       const isConnectedToSelected =
                         link.source === selectedNodeId ||
                         link.target === selectedNodeId;
+                        // 尚未點選，或不是相關連線，就不繪製
+                      if (!isConnectedToSelected) return null;  
                       const targetVisible =
                         isNodeHighlighted(targetNode) &&
                         isNodeHighlighted(sourceNode);
@@ -861,7 +863,7 @@ export default function App() {
                           y1={sourceNode.y}
                           x2={targetNode.x}
                           y2={targetNode.y}
-                          stroke={isConnectedToSelected ? "#ECC94B" : "#353C4B"}
+                          stroke={isConnectedToSelected ? "#5F7041" : "#B7B29F"}
                           strokeWidth={isConnectedToSelected ? 2.8 : 1.4}
                           strokeOpacity={
                             targetVisible
@@ -880,23 +882,26 @@ export default function App() {
                       const isSelected = node.id === selectedNodeId;
                       const highlighted = isNodeHighlighted(node);
 
-                      let fill = "#D69E2E";
-                      let stroke = "#F6E05E";
-                      let textFill = "#F8F5F0";
+                      // 一般料理：柔和芥末黃
+                      let fill = "#D8B65C";
+                      let stroke = "#A8893E";
+                      let textFill = "#3F4635";
 
                       if (node.type === "core") {
-                        fill = "#F8F5F0";
-                        stroke = "#D69E2E";
-                        textFill = "#14161B";
+                        // 中央椰奶：奶油白＋橄欖綠邊框
+                        fill = "#FBF8F1";
+                        stroke = "#5F7041";
+                        textFill = "#3F4635";
                       } else if (node.type === "spice") {
-                        fill = "#234E52";
-                        stroke = "#38B2AC";
-                        textFill = "#E6FFFA";
+                        // 香料：鼠尾草綠
+                        fill = "#A8B58B";
+                        stroke = "#5F7041";
+                        textFill = "#3F4635";
                       } else if (node.isTrending) {
-                        fill = "#9B2C2C";
-                        stroke = "#FC8181";
+                        // 熱門料理：陶紅
+                        fill = "#B96752";
+                        stroke = "#934D3D";
                       }
-
                       return (
                         <g
                           key={node.id}
@@ -963,7 +968,7 @@ export default function App() {
                                 : node.y + node.radius + 16
                             }
                             textAnchor="middle"
-                            fill={node.type === "core" ? textFill : "#F4F1EA"}
+                            fill={textFill}
                             fontSize={node.type === "core" ? "13" : "12"}
                             fontWeight="bold"
                           >
@@ -1002,14 +1007,14 @@ export default function App() {
                 </div>
 
                 {/* 底部圖譜提示 */}
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9CA3AF]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#716F63]">
                   <span>
                     💡 提示：調整上方「Health
                     熱量滑桿」可即時過濾符合飲食控制的料理節點。
                   </span>
                   <button
                     onClick={() => setActiveTab("mascot")}
-                    className="text-[#ECC94B] hover:underline flex items-center gap-1 font-medium"
+                    className="text-[#5F7041] hover:underline flex items-center gap-1 font-medium"
                   >
                     <span>找不到想煮的？讓 AI 吉祥物幫你配</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1018,27 +1023,27 @@ export default function App() {
               </div>
 
               {/* 右側 5 欄：節點深度資訊與實作驗證面板 */}
-              <div className="lg:col-span-5 bg-[#1B1F27] border border-[#2D3340] rounded-2xl p-5 flex flex-col justify-between">
+              <div className="lg:col-span-5 	bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-5 flex flex-col justify-between">
                 {selectedNode.type === "dish" ? (
                   <div className="space-y-4">
                     {/* 狀態徽章與標題 */}
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#5F7041]/10 text-[#5F7041] border border-[#5F7041]/30">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           {selectedNode.badge}
                         </span>
                         {selectedNode.isTrending && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E05A47]/20 text-[#FF8A7A] border border-[#E05A47]/40">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E05A47]/20 text-[#B96752] border border-[#E05A47]/40">
                             <Flame className="w-3.5 h-3.5" />
                             社群熱門趨勢
                           </span>
                         )}
                       </div>
-                      <h3 className="text-xl font-bold text-white">
+                      <h3 className="text-xl font-bold text-[#3F4635]">
                         {selectedNode.label}
                       </h3>
-                      <p className="text-xs text-[#9CA3AF] mt-1">
+                      <p className="text-xs text-[#716F63] mt-1">
                         提案創作者：{selectedNode.creator} ｜ 預估熱量：
                         {selectedNode.calories} kcal ｜ 耗時：
                         {selectedNode.prepTime}
@@ -1046,26 +1051,26 @@ export default function App() {
                     </div>
 
                     {/* 風味搭配科學/邏輯 */}
-                    <div className="bg-[#14171D] border border-[#2A303C] rounded-xl p-3.5">
-                      <div className="text-xs font-semibold text-[#ECC94B] mb-1 flex items-center gap-1.5">
+                    <div className="bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl p-3.5">
+                      <div className="text-xs font-semibold text-[#5F7041] mb-1 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>小磨坊風味搭配邏輯</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#CBD5E0] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#716F63] leading-relaxed">
                         {selectedNode.pairingLogic}
                       </p>
                     </div>
 
                     {/* 所需香料與食材標籤 */}
                     <div>
-                      <div className="text-xs font-semibold text-[#A0AEC0] mb-2">
+                      <div className="text-xs font-semibold text-[#716F63] mb-2">
                         使用香辛料與主要食材：
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedNode.spices?.map((sp, idx) => (
                           <span
                             key={idx}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#D69E2E]/20 text-[#F6E05E] border border-[#D69E2E]/40"
+                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#D69E2E]/20 text-[#5F7041] border border-[#D69E2E]/40"
                           >
                             🌿 {sp}
                           </span>
@@ -1073,7 +1078,7 @@ export default function App() {
                         {selectedNode.ingredients?.map((ing, idx) => (
                           <span
                             key={idx}
-                            className="px-2.5 py-1 rounded-lg text-xs bg-[#252A34] text-[#E2E8F0]"
+                            className="px-2.5 py-1 rounded-lg text-xs bg-[#E9E4D8] text-[#3F4635]"
                           >
                             {ing}
                           </span>
@@ -1083,16 +1088,16 @@ export default function App() {
 
                     {/* 料理步驟 */}
                     <div>
-                      <div className="text-xs font-semibold text-[#A0AEC0] mb-2">
+                      <div className="text-xs font-semibold text-[#716F63] mb-2">
                         快速實作步驟：
                       </div>
                       <ol className="space-y-2">
                         {selectedNode.steps?.map((step, idx) => (
                           <li
                             key={idx}
-                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#E2E8F0]"
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#3F4635]"
                           >
-                            <span className="w-5 h-5 rounded-full bg-[#2C3342] text-[#ECC94B] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <span className="w-5 h-5 rounded-full bg-[#E9E4D8] text-[#5F7041] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                               {idx + 1}
                             </span>
                             <span className="leading-relaxed">{step}</span>
@@ -1102,7 +1107,7 @@ export default function App() {
                     </div>
 
                     {/* 底部實作數據閉環按鈕 (動力 6) */}
-                    <div className="pt-3 border-t border-[#2D3340] flex items-center gap-3">
+                    <div className="pt-3 border-t border-[#D6D0BF] flex items-center gap-3">
                       <button
                         onClick={() => handleCookedIt(selectedNode.id)}
                         className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#D69E2E] hover:bg-[#ECC94B] text-[#14161B] font-bold text-xs sm:text-sm transition-all shadow-md"
@@ -1112,9 +1117,8 @@ export default function App() {
                       </button>
                       <button
                         onClick={() => handleSaveRecipe(selectedNode.id)}
-                        className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#252A34] hover:bg-[#303744] text-white font-medium text-xs sm:text-sm border border-[#384050] transition-all"
-                      >
-                        <Bookmark className="w-4 h-4 text-[#ECC94B]" />
+                        className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#E9E4D8] hover:bg-[#DDD6C5] text-[#3F4635] font-medium text-xs sm:text-sm border border-[#D6D0BF] transition-all"                      >
+                        <Bookmark className="w-4 h-4 text-[#5F7041]" />
                         <span>收藏 ({selectedNode.savedCount})</span>
                       </button>
                     </div>
@@ -1122,23 +1126,23 @@ export default function App() {
                 ) : (
                   /* 核心產品或香料節點詳情 */
                   <div className="space-y-4 my-auto">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#D69E2E]/20 text-[#ECC94B]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#D69E2E]/20 text-[#5F7041]">
                       <Info className="w-3.5 h-3.5" />
                       {selectedNode.type === "core"
                         ? "核心主題產品"
                         : "協同香辛料節點"}
                     </span>
-                    <h3 className="text-2xl font-bold text-white">
+                    <h3 className="text-2xl font-bold text-[#3F4635]">
                       {selectedNode.label}
                     </h3>
-                    <p className="text-sm text-[#CBD5E0] leading-relaxed">
+                    <p className="text-sm text-[#716F63] leading-relaxed">
                       {selectedNode.description}
                     </p>
-                    <div className="bg-[#14171D] p-4 rounded-xl border border-[#2A303C] space-y-2">
-                      <div className="text-xs font-semibold text-[#ECC94B]">
+                    <div className="bg-[#E9E4D8] p-4 rounded-xl border border-[#D6D0BF] space-y-2">
+                      <div className="text-xs font-semibold text-[#5F7041]">
                         圖譜探索建議：
                       </div>
-                      <p className="text-xs text-[#A0AEC0] leading-relaxed">
+                      <p className="text-xs text-[#716F63] leading-relaxed">
                         點擊左側圖譜中連接的金色或紅色料理圓點，即可查看完整食譜、熱量標示，以及社群「實際跟做人數」數據！
                       </p>
                     </div>
@@ -1155,18 +1159,18 @@ export default function App() {
         {activeTab === "mascot" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* 左側 5 欄：AI 吉祥物互動對話區 */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-[#1E222B] to-[#171A21] border border-[#2F3644] rounded-2xl p-6 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-gradient-to-b from-[#FBF8F1] to-[#E9E4D8] border border-[#D6D0BF] rounded-2xl p-6 flex flex-col justify-between">
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#D69E2E]/20 text-[#ECC94B] border border-[#D69E2E]/30">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#D69E2E]/20 text-[#5F7041] border border-[#D69E2E]/30">
                     八角框架動力 3：賦予創造力與回饋
                   </span>
-                  <span className="text-xs text-[#9CA3AF]">AI 料理夥伴</span>
+                  <span className="text-xs text-[#716F63]">AI 料理夥伴</span>
                 </div>
 
-                {/* 可愛 SVG 吉祥物：魔坊小精靈 */}
+                {/* 可愛 SVG 吉祥物：磨坊小精靈 */}
                 <div className="flex flex-col items-center text-center pt-2">
-                  <div className="w-32 h-32 rounded-full bg-[#262B36] border-2 border-[#D69E2E] flex items-center justify-center shadow-xl shadow-[#D69E2E]/10 relative">
+                  <div className="w-32 h-32 rounded-full bg-[#E9E4D8] border-2 border-[#D69E2E] flex items-center justify-center shadow-xl shadow-[#D69E2E]/10 relative">
                     <svg viewBox="0 0 120 120" className="w-28 h-28">
                       {/* 廚師帽 */}
                       <path
@@ -1242,27 +1246,27 @@ export default function App() {
                       />
                     </svg>
                     <span className="absolute -bottom-2 px-3 py-0.5 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold">
-                      魔坊小精靈
+                      磨坊小精靈
                     </span>
                   </div>
                 </div>
 
                 {/* 即時對話回饋氣泡 */}
-                <div className="bg-[#121419] border border-[#D69E2E]/40 rounded-2xl p-4 relative shadow-inner">
-                  <div className="text-xs font-semibold text-[#ECC94B] mb-1.5 flex items-center gap-1.5">
+                <div className="	bg-[#FBF8F1] border border-[#D69E2E]/40 rounded-2xl p-4 relative shadow-inner">
+                  <div className="text-xs font-semibold text-[#5F7041] mb-1.5 flex items-center gap-1.5">
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>小精靈即時靈感回饋：</span>
                   </div>
-                  <p className="text-sm text-[#F4F1EA] leading-relaxed">
+                  <p className="text-sm text-[#3F4635] leading-relaxed">
                     「{mascotDynamicFeedback}」
                   </p>
                 </div>
               </div>
 
               {/* 成就感提示卡 */}
-              <div className="mt-6 bg-[#14171D] border border-[#2A303C] rounded-xl p-3.5 text-xs text-[#A0AEC0] space-y-1">
-                <div className="font-semibold text-white flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#ECC94B]" />
+              <div className="mt-6 bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl p-3.5 text-xs text-[#716F63] space-y-1">
+                <div className="font-semibold text-[#3F4635] flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-[#5F7041]" />
                   <span>為什麼採用「AI 給方向、人做決定」？</span>
                 </div>
                 <p className="leading-relaxed">
@@ -1272,17 +1276,17 @@ export default function App() {
             </div>
 
             {/* 右側 7 欄：三步驟人機共創工作台 */}
-            <div className="lg:col-span-7 bg-[#1B1F27] border border-[#2D3340] rounded-2xl p-6 space-y-6">
+            <div className="lg:col-span-7 bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-6 space-y-6">
               {/* Step 1: 盤點冰箱現有食材 */}
               <div>
                 <div className="flex items-center justify-between mb-2.5">
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-[#3F4635] flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold flex items-center justify-center">
                       1
                     </span>
                     <span>選擇你手邊現有的食材（最多 3 種）＋ 搭配香料</span>
                   </h3>
-                  <span className="text-xs text-[#ECC94B]">
+                  <span className="text-xs text-[#5F7041]">
                     已選 {selectedIngredients.length} / 3 種
                   </span>
                 </div>
@@ -1298,7 +1302,7 @@ export default function App() {
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all border ${
                           active
                             ? "bg-[#D69E2E] text-[#14161B] border-[#F6E05E] font-bold"
-                            : "bg-[#14171D] text-[#CBD5E0] border-[#2C3342] hover:border-[#4A5568]"
+                            : "bg-[#E9E4D8] text-[#716F63] border-[#2C3342] hover:border-[#4A5568]"
                         }`}
                       >
                         {active ? "✓ " : "+ "}
@@ -1319,30 +1323,30 @@ export default function App() {
                       value={customIngredient}
                       onChange={(e) => setCustomIngredient(e.target.value)}
                       placeholder="輸入其他手邊食材（如：玉米筍）"
-                      className="flex-1 bg-[#14171D] border border-[#2C3342] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D69E2E]"
+                      className="flex-1 bg-[#E9E4D8] border border-[#2C3342] rounded-xl px-3 py-2 text-xs text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                     />
                     <button
                       type="submit"
-                      className="px-3 py-2 rounded-xl bg-[#272D38] hover:bg-[#323A48] text-xs text-[#ECC94B] font-semibold"
+                      className="px-3 py-2 rounded-xl bg-[#272D38] hover:bg-[#323A48] text-xs text-[#5F7041] font-semibold"
                     >
                       加入
                     </button>
                   </form>
 
-                  <div className="flex items-center gap-2 bg-[#14171D] border border-[#2C3342] rounded-xl px-3 py-2">
-                    <span className="text-xs text-[#9CA3AF] whitespace-nowrap">
+                  <div className="flex items-center gap-2 bg-[#E9E4D8] border border-[#2C3342] rounded-xl px-3 py-2">
+                    <span className="text-xs text-[#716F63] whitespace-nowrap">
                       搭配香料：
                     </span>
                     <select
                       value={selectedSpice}
                       onChange={(e) => setSelectedSpice(e.target.value)}
-                      className="bg-transparent text-xs text-[#F6E05E] font-semibold w-full focus:outline-none"
+                      className="bg-transparent text-xs text-[#5F7041] font-semibold w-full focus:outline-none"
                     >
                       {availableSpices.map((sp) => (
                         <option
                           key={sp}
                           value={sp}
-                          className="bg-[#1B1F27] text-white"
+                          className="bg-[#FBF8F1] text-white"
                         >
                           {sp}
                         </option>
@@ -1354,7 +1358,7 @@ export default function App() {
 
               {/* Step 2: AI 生成三種風味方向 */}
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-2.5">
+                <h3 className="text-sm font-bold text-[#3F4635] flex items-center gap-2 mb-2.5">
                   <span className="w-6 h-6 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold flex items-center justify-center">
                     2
                   </span>
@@ -1370,16 +1374,16 @@ export default function App() {
                         className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                           isSelected
                             ? "bg-[#D69E2E]/15 border-[#D69E2E] shadow-md"
-                            : "bg-[#14171D] border-[#2A303C] hover:border-[#4A5568]"
+                            : "bg-[#E9E4D8] border-[#D6D0BF] hover:border-[#4A5568]"
                         }`}
                       >
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-[#252A34] text-[#ECC94B] mb-1.5">
+                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-[#E9E4D8] text-[#5F7041] mb-1.5">
                           {path.tag}
                         </span>
-                        <div className="text-xs sm:text-sm font-bold text-white mb-1">
+                        <div className="text-xs sm:text-sm font-bold text-[#3F4635] mb-1">
                           {path.title}
                         </div>
-                        <p className="text-[11px] text-[#A0AEC0] leading-relaxed line-clamp-3">
+                        <p className="text-[11px] 	text-[#716F63] leading-relaxed line-clamp-3">
                           {path.desc}
                         </p>
                       </div>
@@ -1389,8 +1393,8 @@ export default function App() {
               </div>
 
               {/* Step 3: 個人化微調滑桿與命名 */}
-              <div className="bg-[#14171D] border border-[#2A303C] rounded-xl p-4 space-y-4">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <div className="bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl p-4 space-y-4">
+                <h3 className="text-sm font-bold text-[#3F4635] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold flex items-center justify-center">
                     3
                   </span>
@@ -1400,8 +1404,8 @@ export default function App() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#CBD5E0]">🥥 椰奶濃郁度</span>
-                      <span className="text-[#ECC94B] font-bold">
+                      <span className="text-[#716F63]">🥥 椰奶濃郁度</span>
+                      <span className="text-[#5F7041] font-bold">
                         {creaminess}%
                       </span>
                     </div>
@@ -1416,8 +1420,8 @@ export default function App() {
                   </div>
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#CBD5E0]">🌿 香料層次感</span>
-                      <span className="text-emerald-400 font-bold">
+                      <span className="text-[#716F63]">🌿 香料層次感</span>
+                      <span className="text-[#5F7041] font-bold">
                         {spiceLevel}%
                       </span>
                     </div>
@@ -1427,13 +1431,13 @@ export default function App() {
                       max="100"
                       value={spiceLevel}
                       onChange={(e) => setSpiceLevel(Number(e.target.value))}
-                      className="w-full accent-emerald-400"
+                      className="w-full accent-[#7D8D58]"
                     />
                   </div>
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#CBD5E0]">⚡ 創意大膽度</span>
-                      <span className="text-[#FF8A7A] font-bold">
+                      <span className="text-[#716F63]">⚡ 創意大膽度</span>
+                      <span className="text-[#B96752] font-bold">
                         {creativityLevel}%
                       </span>
                     </div>
@@ -1456,19 +1460,19 @@ export default function App() {
                     value={customCoCreatedName}
                     onChange={(e) => setCustomCoCreatedName(e.target.value)}
                     placeholder={`為料理命名（預設：${activeFlavorPath.defaultName}）`}
-                    className="flex-1 bg-[#1B1F27] border border-[#384050] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#D69E2E]"
+                    className="flex-1 bg-[#FBF8F1] border border-[#384050] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                   />
                   <button
                     onClick={handlePublishAiDish}
                     className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D69E2E] to-[#E05A47] hover:opacity-95 text-[#14161B] font-bold text-xs sm:text-sm shadow-lg transition-all whitespace-nowrap"
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span>發布至數位魔坊知識圖譜</span>
+                    <span>發布至數位磨坊知識圖譜</span>
                   </button>
                 </div>
 
                 {publishSuccessToast && (
-                  <div className="p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-2">
+                  <div className="p-3 rounded-xl bg-[#5F7041]/10 border border-[#5F7041]/30 text-[#5F7041] text-xs font-semibold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>
                       發布成功！已為你解鎖「風味實驗家」徽章，正在帶你前往知識圖譜查看新節點...
@@ -1486,7 +1490,7 @@ export default function App() {
         {activeTab === "hackathon" && (
           <div className="space-y-6">
             {/* 頂部：官方直播實測 & 觀眾即時投票互動區 */}
-            <div className="bg-gradient-to-r from-[#231A1D] via-[#1D1F27] to-[#1B222C] border border-[#E05A47]/40 rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* 左側 7 欄：直播畫面模擬與即時投票 */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1495,23 +1499,23 @@ export default function App() {
                       <Radio className="w-3.5 h-3.5" />
                       LIVE 直播試吃中
                     </span>
-                    <span className="text-xs text-[#CBD5E0] font-medium">
+                    <span className="text-xs text-[#716F63] font-medium">
                       小磨坊研發主廚 × 小編：椰奶黑客松人氣作品現場實測！
                     </span>
                   </div>
-                  <span className="text-xs text-[#9CA3AF] flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5 text-[#ECC94B]" />
+                  <span className="text-xs text-[#716F63] flex items-center gap-1">
+                    <Users className="w-3.5 h-3.5 text-[#5F7041]" />
                     1,284 人正在觀看
                   </span>
                 </div>
 
                 {/* 觀眾投票決定下一道試吃料理 */}
-                <div className="bg-[#14171D]/90 border border-[#2F3644] rounded-xl p-4 space-y-3">
+                <div className="bg-[#E9E4D8]/90 border border-[#D6D0BF] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs sm:text-sm font-bold text-[#ECC94B]">
+                    <span className="text-xs sm:text-sm font-bold text-[#5F7041]">
                       🗳️ 觀眾即時互動投票：決定主廚下一道現場試吃挑戰！
                     </span>
-                    <span className="text-xs text-[#9CA3AF]">
+                    <span className="text-xs text-[#716F63]">
                       總票數：{totalLiveVotes} 票
                     </span>
                   </div>
@@ -1530,7 +1534,7 @@ export default function App() {
                           className={`w-full text-left p-2.5 rounded-xl border transition-all relative overflow-hidden ${
                             isVoted
                               ? "border-[#D69E2E] bg-[#D69E2E]/10"
-                              : "border-[#2A303C] bg-[#1B1F27] hover:border-[#4A5568]"
+                              : "border-[#D6D0BF] bg-[#FBF8F1] hover:border-[#4A5568]"
                           }`}
                         >
                           {/* 進度條背景 */}
@@ -1539,15 +1543,15 @@ export default function App() {
                             className="absolute inset-y-0 left-0 bg-[#D69E2E]/20 transition-all duration-500"
                           />
                           <div className="relative flex items-center justify-between text-xs sm:text-sm">
-                            <span className="font-medium text-white">
+                            <span className="font-medium text-[#3F4635]">
                               {opt.label}{" "}
                               {isVoted && (
-                                <span className="text-[#ECC94B] font-bold">
+                                <span className="text-[#5F7041] font-bold">
                                   (已投票)
                                 </span>
                               )}
                             </span>
-                            <span className="font-bold text-[#ECC94B]">
+                            <span className="font-bold text-[#5F7041]">
                               {pct}%
                             </span>
                           </div>
@@ -1559,10 +1563,10 @@ export default function App() {
               </div>
 
               {/* 右側 5 欄：直播即時聊天室 */}
-              <div className="lg:col-span-5 bg-[#14171D] border border-[#2A303C] rounded-xl p-4 flex flex-col justify-between h-64 lg:h-auto">
-                <div className="text-xs font-bold text-[#A0AEC0] pb-2 border-b border-[#252A34] flex items-center justify-between">
+              <div className="lg:col-span-5 bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl p-4 flex flex-col justify-between h-64 lg:h-auto">
+                <div className="text-xs font-bold text-[#3F4635] pb-2 border-b border-[#D6D0BF] flex items-center justify-between">
                   <span>💬 直播間即時彈幕討論</span>
-                  <span className="text-[#ECC94B]">同儕互動飛輪</span>
+                  <span className="text-[#5F7041]">同儕互動飛輪</span>
                 </div>
 
                 <div className="flex-1 overflow-y-auto py-2.5 space-y-2 max-h-40">
@@ -1570,26 +1574,26 @@ export default function App() {
                     <div key={idx} className="text-xs leading-relaxed">
                       <span
                         className={`font-bold mr-1.5 ${
-                          msg.isOfficial ? "text-[#FF8A7A]" : "text-[#ECC94B]"
+                          msg.isOfficial ? "text-[#B96752]" : "text-[#5F7041]"
                         }`}
                       >
                         {msg.user}：
                       </span>
-                      <span className="text-[#E2E8F0]">{msg.text}</span>
+                      <span className="	text-[#3F4635]">{msg.text}</span>
                     </div>
                   ))}
                 </div>
 
                 <form
                   onSubmit={handleSendChat}
-                  className="flex gap-2 pt-2 border-t border-[#252A34]"
+                  className="flex gap-2 pt-2 border-t border-[#D6D0BF]"
                 >
                   <input
                     type="text"
                     value={chatInput}
                     onChange={(e) => setChatInput(e.target.value)}
                     placeholder="留言推薦你的椰奶吃法..."
-                    className="flex-1 bg-[#1B1F27] border border-[#2F3644] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#D69E2E]"
+                    className="flex-1 bg-[#FBF8F1] border border-[#D6D0BF] rounded-lg px-3 py-1.5 text-xs text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                   />
                   <button
                     type="submit"
@@ -1602,17 +1606,17 @@ export default function App() {
             </div>
 
             {/* 中段：第一屆小磨坊椰奶黑客松即時熱度排行榜 */}
-            <div className="bg-[#1B1F27] border border-[#2D3340] rounded-2xl p-5 space-y-4">
+            <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="text-xs font-semibold text-[#ECC94B] uppercase tracking-wider">
+                  <span className="text-xs font-semibold 	text-[#5F7041] uppercase tracking-wider">
                     Seasoning Hackathon Leaderboard
                   </span>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-[#3F4635]">
                     第一屆「小磨坊椰奶黑客松」即時熱度榜（優勝作品將永久留名知識圖譜）
                   </h2>
                 </div>
-                <span className="text-xs px-3 py-1.5 rounded-xl bg-[#14171D] border border-[#2A303C] text-[#CBD5E0]">
+                <span className="text-xs px-3 py-1.5 rounded-xl bg-[#E9E4D8] border border-[#D6D0BF] text-[#716F63]">
                   本期主題：跨界創意 × Struggle Meal 月底省錢挑戰
                 </span>
               </div>
@@ -1621,7 +1625,7 @@ export default function App() {
                 {hackathonEntries.map((entry) => (
                   <div
                     key={entry.id}
-                    className="bg-[#14171D] border border-[#2A303C] hover:border-[#D69E2E]/50 rounded-xl p-4 flex flex-col justify-between gap-3 transition-all"
+                    className="bg-[#E9E4D8] border border-[#D6D0BF] hover:border-[#D69E2E]/50 rounded-xl p-4 flex flex-col justify-between gap-3 transition-all"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
@@ -1634,24 +1638,24 @@ export default function App() {
                                   ? "bg-[#CBD5E0] text-[#14161B]"
                                   : entry.rank === 3
                                     ? "bg-[#B7791F] text-white"
-                                    : "bg-[#252A34] text-[#A0AEC0]"
+                                    : "bg-[#E9E4D8] text-[#716F63]"
                             }`}
                           >
                             #{entry.rank}
                           </span>
-                          <span className="text-xs font-semibold text-[#ECC94B]">
+                          <span className="text-xs font-semibold text-[#5F7041]">
                             {entry.category}
                           </span>
                         </div>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#5F7041] border border-emerald-500/30">
                           {entry.status}
                         </span>
                       </div>
 
-                      <h3 className="text-sm sm:text-base font-bold text-white">
+                      <h3 className="text-sm sm:text-base font-bold text-[#3F4635]">
                         {entry.title}
                       </h3>
-                      <p className="text-xs text-[#9CA3AF]">
+                      <p className="text-xs text-[#716F63]">
                         創作者：{entry.creator}
                       </p>
 
@@ -1659,25 +1663,25 @@ export default function App() {
                         {entry.spicesUsed.map((sp, i) => (
                           <span
                             key={i}
-                            className="text-[11px] px-2 py-0.5 rounded bg-[#1E232D] text-[#F6E05E]"
+                            className="text-[11px] px-2 py-0.5 rounded bg-[#E9E4D8] 	text-[#5F7041]"
                           >
                             {sp}
                           </span>
                         ))}
                       </div>
 
-                      <p className="text-xs text-[#CBD5E0] bg-[#1B1F27] p-2.5 rounded-lg border border-[#252A34]">
+                      <p className="text-xs text-[#716F63] bg-[#FBF8F1] p-2.5 rounded-lg border border-[#D6D0BF]">
                         {entry.chefComment}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-[#252A34] flex items-center justify-between gap-2">
+                    <div className="pt-2 border-t border-[#D6D0BF] flex items-center justify-between gap-2">
                       <button
                         onClick={() => handleHackathonVote(entry.id)}
                         className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                           entry.hasVoted
                             ? "bg-[#E05A47] text-white"
-                            : "bg-[#252A34] hover:bg-[#313846] text-[#F4F1EA]"
+                            : "bg-[#E9E4D8] hover:bg-[#313846] 	text-[#3F4635]"
                         }`}
                       >
                         <Flame className="w-3.5 h-3.5" />
@@ -1689,7 +1693,7 @@ export default function App() {
                         className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                           entry.hasCooked
                             ? "bg-emerald-500 text-[#14161B]"
-                            : "bg-[#252A34] hover:bg-[#313846] text-[#F4F1EA]"
+                            : "bg-[#E9E4D8] hover:bg-[#313846] 	text-[#3F4635]"
                         }`}
                       >
                         <Utensils className="w-3.5 h-3.5" />
@@ -1702,51 +1706,51 @@ export default function App() {
             </div>
 
             {/* 底部：企業後台數據閉環洞察 (點 6：UGC 反哺 R&D 研發決策) */}
-            <div className="bg-[#181B22] border border-[#2D3340] rounded-2xl p-5">
+            <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-5">
               <div className="flex items-center gap-2 mb-3">
-                <BarChart3 className="w-5 h-5 text-[#ECC94B]" />
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <BarChart3 className="w-5 h-5 text-[#5F7041]" />
+                <h3 className="text-sm sm:text-base font-bold text-[#3F4635]">
                   企業後台數據閉環洞察（從社群互動指標轉化為小磨坊 R&D
                   新品研發依據）
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#121419] border border-[#252A34] rounded-xl p-4">
-                  <div className="text-xs text-[#9CA3AF] mb-1">
+                <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-xl p-4">
+                  <div className="text-xs text-[#716F63] mb-1">
                     高轉換風味組合洞察
                   </div>
-                  <div className="text-lg font-bold text-[#ECC94B] mb-1">
+                  <div className="text-lg font-bold text-[#5F7041] mb-1">
                     椰奶 × 五香粉（跟做率 78%）
                   </div>
-                  <p className="text-xs text-[#CBD5E0] leading-relaxed">
+                  <p className="text-xs text-[#716F63] leading-relaxed">
                     數據顯示年輕族群高度喜愛「台式香料＋南洋椰奶」的跨界吃法，建議研發部門可評估推出
                     <strong>「南洋沙嗲椰香即煮醬」</strong>。
                   </p>
                 </div>
 
-                <div className="bg-[#121419] border border-[#252A34] rounded-xl p-4">
-                  <div className="text-xs text-[#9CA3AF] mb-1">
+                <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-xl p-4">
+                  <div className="text-xs text-[#716F63] mb-1">
                     高頻率使用場景突破
                   </div>
-                  <div className="text-lg font-bold text-emerald-400 mb-1">
+                  <div className="text-lg font-bold text-[#5F7041] mb-1">
                     15 分鐘快煮＆租屋電鍋料理
                   </div>
-                  <p className="text-xs text-[#CBD5E0] leading-relaxed">
+                  <p className="text-xs text-[#716F63] leading-relaxed">
                     Struggle Meal 挑戰帶動小包裝調味料搜尋量提升 2.4
-                    倍，建議在賣場「數位魔坊」專區推出
+                    倍，建議在賣場「數位磨坊」專區推出
                     <strong>「一人份椰奶＋咖哩隨手包」</strong>。
                   </p>
                 </div>
 
-                <div className="bg-[#121419] border border-[#252A34] rounded-xl p-4">
-                  <div className="text-xs text-[#9CA3AF] mb-1">
+                <div className="bg-[#FBF8F1] border border-[#D6D0BF] rounded-xl p-4">
+                  <div className="text-xs text-[#716F63] mb-1">
                     流量沉澱與回購效益
                   </div>
-                  <div className="text-lg font-bold text-[#FF8A7A] mb-1">
+                  <div className="text-lg font-bold text-[#B96752] mb-1">
                     UGC 驗證食譜留存率 +64%
                   </div>
-                  <p className="text-xs text-[#CBD5E0] leading-relaxed">
+                  <p className="text-xs text-[#716F63] leading-relaxed">
                     標記「官方已試做驗證」與「網友高跟做數」的食譜，其對應調味料導購點擊率為傳統單向廣告影片的
                     3.1 倍。
                   </p>
@@ -1762,15 +1766,15 @@ export default function App() {
          ========================================== */}
       {showAddNodeModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#1B1F27] border border-[#384050] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-[#FBF8F1] border border-[#384050] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#ECC94B]" />
+              <h3 className="text-base font-bold text-[#3F4635] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#5F7041]" />
                 <span>進階玩家：新增自創椰奶料理節點</span>
               </h3>
               <button
                 onClick={() => setShowAddNodeModal(false)}
-                className="text-[#9CA3AF] hover:text-white"
+                className="text-[#716F63] hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1781,7 +1785,7 @@ export default function App() {
               className="space-y-3.5 text-xs sm:text-sm"
             >
               <div>
-                <label className="block text-xs text-[#CBD5E0] mb-1">
+                <label className="block text-xs text-[#716F63] mb-1">
                   料理名稱 *
                 </label>
                 <input
@@ -1790,13 +1794,13 @@ export default function App() {
                   value={newDishName}
                   onChange={(e) => setNewDishName(e.target.value)}
                   placeholder="例如：椰奶黑胡椒牛肉滑蛋飯"
-                  className="w-full bg-[#14171D] border border-[#2F3644] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#D69E2E]"
+                  className="w-full bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl px-3 py-2 text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[#CBD5E0] mb-1">
+                  <label className="block text-xs text-[#716F63] mb-1">
                     預估熱量 (kcal)
                   </label>
                   <input
@@ -1805,17 +1809,17 @@ export default function App() {
                     max="1200"
                     value={newDishCalories}
                     onChange={(e) => setNewDishCalories(e.target.value)}
-                    className="w-full bg-[#14171D] border border-[#2F3644] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#D69E2E]"
+                    className="w-full bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl px-3 py-2 text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#CBD5E0] mb-1">
+                  <label className="block text-xs text-[#716F63] mb-1">
                     搭配小磨坊香料
                   </label>
                   <select
                     value={newDishSpice}
                     onChange={(e) => setNewDishSpice(e.target.value)}
-                    className="w-full bg-[#14171D] border border-[#2F3644] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#D69E2E]"
+                    className="w-full bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl px-3 py-2 text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                   >
                     {availableSpices.map((sp) => (
                       <option key={sp} value={sp}>
@@ -1827,7 +1831,7 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block text-xs text-[#CBD5E0] mb-1">
+                <label className="block text-xs text-[#716F63] mb-1">
                   風味搭配理由（為何這樣配？）
                 </label>
                 <textarea
@@ -1835,12 +1839,12 @@ export default function App() {
                   value={newDishLogic}
                   onChange={(e) => setNewDishLogic(e.target.value)}
                   placeholder="說明椰奶與香料如何互補..."
-                  className="w-full bg-[#14171D] border border-[#2F3644] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#D69E2E]"
+                  className="w-full bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl px-3 py-2 text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-[#CBD5E0] mb-1">
+                <label className="block text-xs text-[#716F63] mb-1">
                   料理步驟（每行一步）
                 </label>
                 <textarea
@@ -1848,7 +1852,7 @@ export default function App() {
                   value={newDishSteps}
                   onChange={(e) => setNewDishSteps(e.target.value)}
                   placeholder="1. 熱鍋爆香香料&#10;2. 加入小磨坊椰奶與主食材煨煮..."
-                  className="w-full bg-[#14171D] border border-[#2F3644] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#D69E2E]"
+                  className="w-full bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl px-3 py-2 text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
                 />
               </div>
 
@@ -1856,7 +1860,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShowAddNodeModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[#252A34] text-[#CBD5E0] text-xs font-medium"
+                  className="px-4 py-2 rounded-xl bg-[#E9E4D8] text-[#716F63] text-xs font-medium"
                 >
                   取消
                 </button>
