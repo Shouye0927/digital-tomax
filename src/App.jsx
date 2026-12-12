@@ -1,3 +1,4 @@
+import MascotWorkshop from "./MascotWorkshop";
 import React, { useState, useMemo } from "react";
 import {
   Sparkles,
@@ -417,6 +418,7 @@ export default function App() {
     spice,
     logic,
     steps,
+    ingredients,
     badge = "✨ 使用者自創節點",
     creator = "風味實驗家 (你)",
   }) => {
@@ -443,7 +445,10 @@ export default function App() {
       radius: 35,
       tags: ["Fun", "Fashion", "Hobby"],
       spices: [spice],
-      ingredients: ["小磨坊 椰奶", ...selectedIngredients],
+      ingredients: ingredients ?? [
+        "小磨坊 椰奶",
+        ...selectedIngredients,
+      ],
       pairingLogic:
         logic || "透過數位磨坊 AI 協作與社群靈感激盪出的專屬風味組合！",
       steps: steps
@@ -541,7 +546,7 @@ export default function App() {
   // AI 吉祥物即時動態回饋語氣
   const mascotDynamicFeedback = useMemo(() => {
     if (selectedIngredients.length === 0) {
-      return "嗨！我是磨坊小精靈～快告訴我你冰箱裡現在有哪 1～3 種食材，我們一起用小磨坊椰奶變磨術吧！";
+      return "嗨！我是磨坊小精靈～快告訴我你冰箱裡現在有哪 1～3 種食材，我們一起用小磨坊椰奶變魔術吧！";
     }
     if (creativityLevel >= 80 && selectedSpice.includes("五香粉")) {
       return `哇！用「${selectedIngredients.join("＋")}」搭配椰奶與五香粉，這是台洋混血的最高境界！絕對能成為黑客松黑馬！`;
@@ -562,20 +567,35 @@ export default function App() {
     finalDishTitle,
   ]);
 
-  const handlePublishAiDish = () => {
-    addNodeToGraph({
-      label: finalDishTitle,
-      calories: activeFlavorPath.estimatedCal,
-      spice: selectedSpice,
-      logic: `${activeFlavorPath.desc}（專屬參數：椰奶濃郁度 ${creaminess}% / 香料層次 ${spiceLevel}%）`,
+  const handleShareMascotDish = async (dish) => {
+    return addNodeToGraph({
+      label: dish.title,
+      spice: dish.selectedSpice,
+
+      ingredients: dish.ingredients.map(
+        ({ name, amount }) => `${name}：${amount}`
+      ),
+
+      // addNodeToGraph 目前接收換行文字，
+      // 因此將三個步驟轉成字串。
+      steps: dish.steps.join("\n"),
+
+      logic: [
+        dish.description,
+        `濃郁程度：${
+          ["清爽", "適中", "濃郁"][dish.flavor.creaminess]
+        }`,
+        `香料強度：${
+          ["淡雅", "適中", "濃厚"][dish.flavor.spiceLevel]
+        }`,
+        `辣度：${
+          ["不辣", "微辣", "中辣", "重辣"][dish.flavor.heatLevel]
+        }`,
+      ].join("／"),
+
       badge: "🤖 AI 吉祥物人機共創",
       creator: "風味實驗家 (你)",
     });
-    setPublishSuccessToast(true);
-    setTimeout(() => {
-      setPublishSuccessToast(false);
-      setActiveTab("graph");
-    }, 1400);
   };
 
   // Tab 3: 黑客松投票與跟做互動
@@ -675,7 +695,7 @@ export default function App() {
               }`}
             >
               <Compass className="w-4 h-4" />
-              <span>1. 風味知識圖譜 (2F2H)</span>
+              <span>1. 風味知識圖譜</span>
             </button>
 
             <button
@@ -687,7 +707,7 @@ export default function App() {
               }`}
             >
               <ChefHat className="w-4 h-4" />
-              <span>2. AI 吉祥物共創 (動力3)</span>
+              <span>2. AI 吉祥物共創</span>
             </button>
 
             <button
@@ -699,7 +719,7 @@ export default function App() {
               }`}
             >
               <Flame className="w-4 h-4" />
-              <span>3. 椰奶黑客松 & 數據閉環 (動力5)</span>
+              <span>3. 椰奶黑客松 & 數據閉環</span>
             </button>
           </nav>
         </div>
@@ -761,7 +781,7 @@ export default function App() {
               {/* 進階玩家路徑：建立自創節點 */}
               <button
                 onClick={() => setShowAddNodeModal(true)}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#272D38] hover:bg-[#323947] text-[#F8F5F0] border border-[#3E4656] text-xs sm:text-sm font-medium transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5F7041] hover:bg-[#4D5D34] text-[#FBF8F1] border border-[#5F7041] text-xs sm:text-sm font-medium transition-colors"
               >
                 <Plus className="w-4 h-4 text-[#D69E2E]" />
                 <span>進階玩家模式：新增自創椰奶節點</span>
@@ -791,7 +811,7 @@ export default function App() {
                       關聯料理
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#38B2AC] inline-block"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#A8B58B] inline-block"></span>
                       協同香料
                     </span>
                   </div>
@@ -1156,332 +1176,13 @@ export default function App() {
         {/* ==============================================================
             TAB 2: AI 吉祥物人機共創 (八角框架 動力 3：賦予創造力與回饋)
            ============================================================== */}
+        {/* AI 吉祥物料理工作台 */}
         {activeTab === "mascot" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* 左側 5 欄：AI 吉祥物互動對話區 */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-[#FBF8F1] to-[#E9E4D8] border border-[#D6D0BF] rounded-2xl p-6 flex flex-col justify-between">
-              <div className="space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#D69E2E]/20 text-[#5F7041] border border-[#D69E2E]/30">
-                    八角框架動力 3：賦予創造力與回饋
-                  </span>
-                  <span className="text-xs text-[#716F63]">AI 料理夥伴</span>
-                </div>
-
-                {/* 可愛 SVG 吉祥物：磨坊小精靈 */}
-                <div className="flex flex-col items-center text-center pt-2">
-                  <div className="w-32 h-32 rounded-full bg-[#E9E4D8] border-2 border-[#D69E2E] flex items-center justify-center shadow-xl shadow-[#D69E2E]/10 relative">
-                    <svg viewBox="0 0 120 120" className="w-28 h-28">
-                      {/* 廚師帽 */}
-                      <path
-                        d="M35 42 C25 38, 28 20, 45 22 C50 12, 70 12, 75 22 C92 20, 95 38, 85 42 Z"
-                        fill="#F8F5F0"
-                      />
-                      <rect
-                        x="38"
-                        y="40"
-                        width="44"
-                        height="8"
-                        rx="3"
-                        fill="#D69E2E"
-                      />
-                      {/* 精靈臉部 (溫暖椰奶與香料色調) */}
-                      <circle cx="60" cy="68" r="26" fill="#FBD38D" />
-                      {/* 腮紅 */}
-                      <circle
-                        cx="45"
-                        cy="72"
-                        r="4"
-                        fill="#F687B3"
-                        opacity="0.6"
-                      />
-                      <circle
-                        cx="75"
-                        cy="72"
-                        r="4"
-                        fill="#F687B3"
-                        opacity="0.6"
-                      />
-                      {/* 微笑眼睛 */}
-                      <path
-                        d="M46 63 Q50 58 54 63"
-                        fill="none"
-                        stroke="#2D3748"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d="M66 63 Q70 58 74 63"
-                        fill="none"
-                        stroke="#2D3748"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                      {/* 開心嘴巴 */}
-                      <path
-                        d="M53 74 Q60 82 67 74"
-                        fill="none"
-                        stroke="#2D3748"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                      {/* 手拿小磨坊香料罐 */}
-                      <rect
-                        x="82"
-                        y="72"
-                        width="16"
-                        height="22"
-                        rx="4"
-                        fill="#E05A47"
-                        stroke="#FFF"
-                        strokeWidth="1.5"
-                      />
-                      <rect
-                        x="84"
-                        y="68"
-                        width="12"
-                        height="5"
-                        rx="1.5"
-                        fill="#D69E2E"
-                      />
-                    </svg>
-                    <span className="absolute -bottom-2 px-3 py-0.5 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold">
-                      磨坊小精靈
-                    </span>
-                  </div>
-                </div>
-
-                {/* 即時對話回饋氣泡 */}
-                <div className="	bg-[#FBF8F1] border border-[#D69E2E]/40 rounded-2xl p-4 relative shadow-inner">
-                  <div className="text-xs font-semibold text-[#5F7041] mb-1.5 flex items-center gap-1.5">
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>小精靈即時靈感回饋：</span>
-                  </div>
-                  <p className="text-sm text-[#3F4635] leading-relaxed">
-                    「{mascotDynamicFeedback}」
-                  </p>
-                </div>
-              </div>
-
-              {/* 成就感提示卡 */}
-              <div className="mt-6 bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl p-3.5 text-xs text-[#716F63] space-y-1">
-                <div className="font-semibold text-[#3F4635] flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#5F7041]" />
-                  <span>為什麼採用「AI 給方向、人做決定」？</span>
-                </div>
-                <p className="leading-relaxed">
-                  不給死板的標準答案，而是讓使用者在安全不踩雷的風味框架下自由微調比例，創造「這道菜是我發明的」高度成就感（Hobby）。
-                </p>
-              </div>
-            </div>
-
-            {/* 右側 7 欄：三步驟人機共創工作台 */}
-            <div className="lg:col-span-7 bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-6 space-y-6">
-              {/* Step 1: 盤點冰箱現有食材 */}
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <h3 className="text-sm font-bold text-[#3F4635] flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold flex items-center justify-center">
-                      1
-                    </span>
-                    <span>選擇你手邊現有的食材（最多 3 種）＋ 搭配香料</span>
-                  </h3>
-                  <span className="text-xs text-[#5F7041]">
-                    已選 {selectedIngredients.length} / 3 種
-                  </span>
-                </div>
-
-                {/* 食材標籤池 */}
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {availableIngredients.map((item) => {
-                    const active = selectedIngredients.includes(item);
-                    return (
-                      <button
-                        key={item}
-                        onClick={() => toggleIngredient(item)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all border ${
-                          active
-                            ? "bg-[#D69E2E] text-[#14161B] border-[#F6E05E] font-bold"
-                            : "bg-[#E9E4D8] text-[#716F63] border-[#2C3342] hover:border-[#4A5568]"
-                        }`}
-                      >
-                        {active ? "✓ " : "+ "}
-                        {item}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* 自訂輸入冰箱食材 + 選擇小磨坊香料 */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <form
-                    onSubmit={handleAddCustomIngredient}
-                    className="flex gap-2"
-                  >
-                    <input
-                      type="text"
-                      value={customIngredient}
-                      onChange={(e) => setCustomIngredient(e.target.value)}
-                      placeholder="輸入其他手邊食材（如：玉米筍）"
-                      className="flex-1 bg-[#E9E4D8] border border-[#2C3342] rounded-xl px-3 py-2 text-xs text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
-                    />
-                    <button
-                      type="submit"
-                      className="px-3 py-2 rounded-xl bg-[#272D38] hover:bg-[#323A48] text-xs text-[#5F7041] font-semibold"
-                    >
-                      加入
-                    </button>
-                  </form>
-
-                  <div className="flex items-center gap-2 bg-[#E9E4D8] border border-[#2C3342] rounded-xl px-3 py-2">
-                    <span className="text-xs text-[#716F63] whitespace-nowrap">
-                      搭配香料：
-                    </span>
-                    <select
-                      value={selectedSpice}
-                      onChange={(e) => setSelectedSpice(e.target.value)}
-                      className="bg-transparent text-xs text-[#5F7041] font-semibold w-full focus:outline-none"
-                    >
-                      {availableSpices.map((sp) => (
-                        <option
-                          key={sp}
-                          value={sp}
-                          className="bg-[#FBF8F1] text-white"
-                        >
-                          {sp}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 2: AI 生成三種風味方向 */}
-              <div>
-                <h3 className="text-sm font-bold text-[#3F4635] flex items-center gap-2 mb-2.5">
-                  <span className="w-6 h-6 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold flex items-center justify-center">
-                    2
-                  </span>
-                  <span>選擇 AI 推薦的風味發展路徑</span>
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {aiFlavorPaths.map((path, idx) => {
-                    const isSelected = selectedPathIndex === idx;
-                    return (
-                      <div
-                        key={idx}
-                        onClick={() => setSelectedPathIndex(idx)}
-                        className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
-                          isSelected
-                            ? "bg-[#D69E2E]/15 border-[#D69E2E] shadow-md"
-                            : "bg-[#E9E4D8] border-[#D6D0BF] hover:border-[#4A5568]"
-                        }`}
-                      >
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-[#E9E4D8] text-[#5F7041] mb-1.5">
-                          {path.tag}
-                        </span>
-                        <div className="text-xs sm:text-sm font-bold text-[#3F4635] mb-1">
-                          {path.title}
-                        </div>
-                        <p className="text-[11px] 	text-[#716F63] leading-relaxed line-clamp-3">
-                          {path.desc}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Step 3: 個人化微調滑桿與命名 */}
-              <div className="bg-[#E9E4D8] border border-[#D6D0BF] rounded-xl p-4 space-y-4">
-                <h3 className="text-sm font-bold text-[#3F4635] flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#D69E2E] text-[#14161B] text-xs font-bold flex items-center justify-center">
-                    3
-                  </span>
-                  <span>自由微調風味比例，並為你的原創料理命名！</span>
-                </h3>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#716F63]">🥥 椰奶濃郁度</span>
-                      <span className="text-[#5F7041] font-bold">
-                        {creaminess}%
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="20"
-                      max="100"
-                      value={creaminess}
-                      onChange={(e) => setCreaminess(Number(e.target.value))}
-                      className="w-full accent-[#D69E2E]"
-                    />
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#716F63]">🌿 香料層次感</span>
-                      <span className="text-[#5F7041] font-bold">
-                        {spiceLevel}%
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="20"
-                      max="100"
-                      value={spiceLevel}
-                      onChange={(e) => setSpiceLevel(Number(e.target.value))}
-                      className="w-full accent-[#7D8D58]"
-                    />
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#716F63]">⚡ 創意大膽度</span>
-                      <span className="text-[#B96752] font-bold">
-                        {creativityLevel}%
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="20"
-                      max="100"
-                      value={creativityLevel}
-                      onChange={(e) =>
-                        setCreativityLevel(Number(e.target.value))
-                      }
-                      className="w-full accent-[#E05A47]"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                  <input
-                    type="text"
-                    value={customCoCreatedName}
-                    onChange={(e) => setCustomCoCreatedName(e.target.value)}
-                    placeholder={`為料理命名（預設：${activeFlavorPath.defaultName}）`}
-                    className="flex-1 bg-[#FBF8F1] border border-[#384050] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#3F4635] focus:outline-none focus:border-[#D69E2E]"
-                  />
-                  <button
-                    onClick={handlePublishAiDish}
-                    className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D69E2E] to-[#E05A47] hover:opacity-95 text-[#14161B] font-bold text-xs sm:text-sm shadow-lg transition-all whitespace-nowrap"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span>發布至數位磨坊知識圖譜</span>
-                  </button>
-                </div>
-
-                {publishSuccessToast && (
-                  <div className="p-3 rounded-xl bg-[#5F7041]/10 border border-[#5F7041]/30 text-[#5F7041] text-xs font-semibold flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>
-                      發布成功！已為你解鎖「風味實驗家」徽章，正在帶你前往知識圖譜查看新節點...
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          <MascotWorkshop
+            availableIngredients={availableIngredients}
+            availableSpices={availableSpices}
+            onShare={handleShareMascotDish}
+          />
         )}
 
         {/* ==============================================================
@@ -1680,8 +1381,8 @@ export default function App() {
                         onClick={() => handleHackathonVote(entry.id)}
                         className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                           entry.hasVoted
-                            ? "bg-[#E05A47] text-white"
-                            : "bg-[#E9E4D8] hover:bg-[#313846] 	text-[#3F4635]"
+                            ? "bg-[#5F7041] text-[#FBF8F1] hover:bg-[#4D5D34]"
+                            : "bg-[#E9E4D8] text-[#3F4635] hover:bg-[#D4D7C4]"
                         }`}
                       >
                         <Flame className="w-3.5 h-3.5" />
@@ -1692,8 +1393,8 @@ export default function App() {
                         onClick={() => handleHackathonCook(entry.id)}
                         className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                           entry.hasCooked
-                            ? "bg-emerald-500 text-[#14161B]"
-                            : "bg-[#E9E4D8] hover:bg-[#313846] 	text-[#3F4635]"
+                            ? "bg-[#5F7041] text-[#FBF8F1] hover:bg-[#4D5D34]"
+                            : "bg-[#E9E4D8] text-[#3F4635] hover:bg-[#D4D7C4]"
                         }`}
                       >
                         <Utensils className="w-3.5 h-3.5" />
