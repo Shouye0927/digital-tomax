@@ -61,12 +61,12 @@ const INITIAL_NODES = [
     y: 145,
     radius: 34,
     tags: ["Fun", "Hobby"],
-    spices: ["小磨坊 綠咖哩粉", "小磨坊 檸檬葉"],
+    spices: ["小磨坊 咖哩粉", "小磨坊 檸檬葉"],
     ingredients: ["去骨雞腿肉", "小磨坊 椰奶", "茄子", "九層塔"],
     pairingLogic:
-      "椰奶的天然乳脂能完美包覆綠咖哩的辛辣，讓辣度轉為溫潤回甘，同時鎖住雞肉水份。",
+      "椰奶的天然乳脂能完美包覆咖哩的辛辣，讓辣度轉為溫潤回甘，同時鎖住雞肉水份。",
     steps: [
-      "熱鍋下少許油，炒香小磨坊綠咖哩粉釋放香氣。",
+      "熱鍋下少許油，炒香小磨坊咖哩粉釋放香氣。",
       "加入雞腿肉煎至表面微焦，倒入半罐小磨坊椰奶煨煮 8 分鐘。",
       "放入茄子與剩餘椰奶煮滾，起鍋前撒上九層塔與檸檬葉即可。",
     ],
@@ -175,7 +175,8 @@ const INITIAL_NODES = [
   {
     id: "spice-curry",
     type: "spice",
-    label: "綠咖哩粉",
+    label: "咖哩粉",
+    shopUrl: "https://www.spicer.com.tw/zh-TW/products/b0050lt1260",
     x: 120,
     y: 250,
     radius: 22,
@@ -185,6 +186,7 @@ const INITIAL_NODES = [
     id: "spice-turmeric",
     type: "spice",
     label: "薑黃粉",
+    shopUrl: "https://www.spicer.com.tw/zh-TW/products/b0400at1260",
     x: 320,
     y: 100,
     radius: 22,
@@ -194,6 +196,7 @@ const INITIAL_NODES = [
     id: "spice-five",
     type: "spice",
     label: "五香粉",
+    shopUrl: "https://www.spicer.com.tw/zh-TW/products/b0040at1260",
     x: 520,
     y: 460,
     radius: 22,
@@ -203,6 +206,7 @@ const INITIAL_NODES = [
     id: "spice-cinnamon",
     type: "spice",
     label: "肉桂粉",
+    shopUrl: "https://www.spicer.com.tw/zh-TW/products/b0110ct1260",
     x: 485,
     y: 105,
     radius: 22,
@@ -328,7 +332,7 @@ export default function App() {
     "義大利麵",
   ];
   const availableSpices = [
-    "小磨坊 綠咖哩粉",
+    "小磨坊 咖哩粉",
     "小磨坊 薑黃粉",
     "小磨坊 五香粉",
     "小磨坊 肉桂粉",
@@ -1028,22 +1032,21 @@ export default function App() {
 
                 {/* 底部圖譜提示 */}
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#716F63]">
-                  <span>
-                    💡 提示：調整上方「Health
-                    熱量滑桿」可即時過濾符合飲食控制的料理節點。
-                  </span>
-                  <button
-                    onClick={() => setActiveTab("mascot")}
-                    className="text-[#5F7041] hover:underline flex items-center gap-1 font-medium"
-                  >
-                    <span>找不到想煮的？讓 AI 吉祥物幫你配</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <span>
+                      💡 提示：調整上方「Health 熱量滑桿」可即時過濾符合飲食控制的料理節點。
+                    </span>
+                    <button
+                      onClick={() => setActiveTab("mascot")}
+                      className="text-[#5F7041] hover:underline flex items-center gap-1 font-medium"
+                    >
+                      <span>找不到想煮的？讓 AI 吉祥物幫你配</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
 
               {/* 右側 5 欄：節點深度資訊與實作驗證面板 */}
-              <div className="lg:col-span-5 	bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-5 flex flex-col justify-between">
+              <div className="lg:col-span-5 bg-[#FBF8F1] border border-[#D6D0BF] rounded-2xl p-5 flex flex-col justify-between">
                 {selectedNode.type === "dish" ? (
                   <div className="space-y-4">
                     {/* 狀態徽章與標題 */}
@@ -1137,10 +1140,26 @@ export default function App() {
                       </button>
                       <button
                         onClick={() => handleSaveRecipe(selectedNode.id)}
-                        className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#E9E4D8] hover:bg-[#DDD6C5] text-[#3F4635] font-medium text-xs sm:text-sm border border-[#D6D0BF] transition-all"                      >
+                        className="flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#E9E4D8] hover:bg-[#DDD6C5] text-[#3F4635] font-medium text-xs sm:text-sm border border-[#D6D0BF] transition-all"
+                      >
                         <Bookmark className="w-4 h-4 text-[#5F7041]" />
                         <span>收藏 ({selectedNode.savedCount})</span>
                       </button>
+                    </div>
+
+                    {/* 依目前節點開啟對應商品頁 */}
+                    <div>
+                      <a
+                        href={
+                          selectedNode.shopUrl ||
+                          "https://www.spicer.com.tw/zh-TW"
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 flex w-full items-center justify-center rounded-xl border border-amber-600/30 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-100"
+                      >
+                        🛒 前往小磨坊商城
+                      </a>
                     </div>
                   </div>
                 ) : (
@@ -1165,6 +1184,21 @@ export default function App() {
                       <p className="text-xs text-[#716F63] leading-relaxed">
                         點擊左側圖譜中連接的金色或紅色料理圓點，即可查看完整食譜、熱量標示，以及社群「實際跟做人數」數據！
                       </p>
+                    </div>
+
+                    {/* 依目前產品或香料節點開啟對應商品頁 */}
+                    <div>
+                      <a
+                        href={
+                          selectedNode.shopUrl ||
+                          "https://www.spicer.com.tw/zh-TW/products/e0078ft2050"
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 flex w-full items-center justify-center rounded-xl border border-amber-600/30 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-100"
+                      >
+                        🛒 前往小磨坊商城
+                      </a>
                     </div>
                   </div>
                 )}
